@@ -8,8 +8,7 @@
 - Synapse syn52540892, doi:10.7303/SYN52540892, CC BY 4.0. Raw data are not redistributed.
 
 ## 2. One command
-`python run_all.py` runs all analysis steps and compares the new summary tables with
-`baseline_v2/`. Earlier outputs are renamed, never mixed into a new run. Logs are in `shank_outputs_v2/logs/`.
+`python run_all.py` runs all analysis steps. Earlier outputs are renamed, never mixed into a new run. Logs are in `shank_outputs_v2/logs/`.
 
 | Order | Script | Main outputs |
 |---|---|---|
@@ -45,12 +44,10 @@ Table 6 (T2), Figure 1 (F5), Figure 2 (F9), Figure 3 (F3).
 ## 5. Randomness and environment
 Seeds: 1 and 2 (plot jitter), 20261020 (steps 3, 3b), 20261115 (steps 4b, 4c, 5 and the speed-model folds),
 20261208 (20 000-resample specificity check). Speed models: 10-fold cross-validation repeated 20 times.
-Reference run: Python 3.15.0, versions in `requirements-lock.txt`. Each run writes its own `environment.txt`.
+Reference run: Python 3.15.0; each run writes its own `environment.txt` with the package versions.
 
 ## 6. Verifying a rerun
-`baseline_v2/` holds the summary tables of the reference run (2026-12-08). Tables with participant identifiers are not
-included. After a rerun, `comparison_report.txt` should show no differing tables (numeric tolerance 1e-9). Other
-operating systems or package versions may differ slightly in iterative fits (T23).
+After a rerun, compare the tables in `outputs/tables` with the tables in the manuscript and its additional file. Other operating systems or package versions may differ slightly in iterative fits (T23).
 
 ## 7. Limits
 - Rebuilding from raw data requires Synapse access.
