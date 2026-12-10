@@ -18,7 +18,18 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-Paths are worked out from the script location (see `common.py`). Outputs go to a `shank_outputs` folder next to the repository folder, in `shank_outputs/outputs/`. `run_all.py --check-only` checks packages and folders without running.
+Paths are worked out from the script location (see `common.py`), so the folders must be arranged like this:
+
+```
+Parkinson Data/
+  WearGait_PD_CSV_FILES1/WearGait-PD/   version 1 data from Synapse
+  <Longitudinal folder>/                *s1_SelfPace.csv and *s2_SelfPace.csv
+  GIT/
+    <this repository folder>/           these scripts
+    shank_outputs_v2/                   created by the run
+```
+
+Outputs go to `GIT/shank_outputs_v2/outputs/`. If your folders are arranged differently, give the locations with `--data-root` and `--long-root`. `run_all.py --check-only` checks packages and folders without running.
 
 ## Run
 
