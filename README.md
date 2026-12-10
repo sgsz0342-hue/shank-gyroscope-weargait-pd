@@ -40,7 +40,7 @@ python run_all.py                  # runs every analysis step and checks the res
 
 `run_all.py` runs step0 to step6 and `check_walkway_pairing.py` in order. It needs both the
 version 1 data and the Longitudinal folder. Results of an earlier run are renamed to `shank_outputs_v2_previous_<time>`
-and the new summary tables are compared with the frozen copy in `baseline_v2/` (`comparison_report.txt`).
+and the new summary tables can be compared with the tables reported in the manuscript.
 
 See `REPRODUCIBILITY.md` for what each script reads and writes, the fixed random seeds, and known limits.
 
@@ -51,7 +51,7 @@ Please cite the dataset (Synapse DOI above) and the manuscript.
 ## Licence
 
 Code: MIT (see `LICENSE`).
-Exact package versions of the reference run are in `requirements-lock.txt` (Python 3.15.0). Data are governed by the WearGait-PD terms of use.
+The reference run used Python 3.15.0 (package versions are written to `environment.txt` by each run). Data are governed by the WearGait-PD terms of use.
 
 ## Results
 All numbers, tables and figures of the manuscript are written to `shank_outputs_v2/outputs/tables` and `.../figures` (T1-T29, F1-F9). The manuscript text itself is not part of this repository.
