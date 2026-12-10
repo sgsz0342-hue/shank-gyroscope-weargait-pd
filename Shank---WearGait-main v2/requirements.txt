@@ -1,8 +1,0 @@
-pandas
-numpy
-scipy
-matplotlib
-statsmodels
-python-docx
-openpyxl
-Pillow
