@@ -48,7 +48,7 @@ def parse_args(description: str, extra=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=description)
     p.add_argument("--data-root", type=Path, default=None,
                    help="Optional. Folder containing the dataset (searched recursively). "
-                        "Default: auto-detected above this MyWork folder.")
+                        "Default: auto-detected from the folder layout described at the top of this file.")
     if extra:
         extra(p)
     # parse_known_args so the scripts also run inside notebooks / interactive windows
