@@ -105,6 +105,7 @@ if long_root:
         extra += ["--clinical", str(long_clin[0])]
     steps.append(("step4c_between_session_reliability.py", extra))
 steps.append(("step5_review_round2.py", []))
+steps += [("step7_extra_checks.py", []), ("step8_subsample_stride_time.py", [])]
 steps += [("check_walkway_pairing.py", []), ("step6_manuscript_checks.py", [])]
 if HAS_BUILDER:                                          # manuscript files are built only where the builder is present
     steps.append(("build_manuscript.py", []))
