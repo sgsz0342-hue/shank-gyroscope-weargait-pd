@@ -1,6 +1,6 @@
 # Shank - WearGait
 
-Code for the manuscript **"Shank-worn gyroscopes for stride timing and gait severity in Parkinson's disease: a reproducible secondary analysis of the WearGait-PD dataset"**.
+Code for the manuscript **"Shank-gyroscope gait measurement in Parkinson's disease: agreement, reliability and clinical correlates in a cross-sectional secondary analysis"**.
 
 The analysis uses the open WearGait-PD dataset (100 people with Parkinson's disease, 85 controls): lateral shank gyroscope signals during self-paced walking are compared with a pressure walkway and with MDS-UPDRS gait ratings. Stride time and regularity come from autocorrelation, without gait-event detection. The Longitudinal release is used only for the between-session reliability analysis.
 
@@ -18,18 +18,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-Paths are worked out from the script location (see `common.py`), so the folders must be arranged like this:
-
-```
-Parkinson Data/
-  WearGait_PD_CSV_FILES1/WearGait-PD/   version 1 data from Synapse
-  <Longitudinal folder>/                *s1_SelfPace.csv and *s2_SelfPace.csv
-  GIT/
-    <this repository folder>/           these scripts
-    shank_outputs_v2/                   created by the run
-```
-
-Outputs go to `GIT/shank_outputs_v2/outputs/`. If your folders are arranged differently, give the locations with `--data-root` and `--long-root`. `run_all.py --check-only` checks packages and folders without running.
+Paths are worked out from the script location (see `common.py`). Outputs go to a `shank_outputs_v2` folder next to the repository folder, in `shank_outputs_v2/outputs/`. `run_all.py --check-only` checks packages and folders without running. If the data are not found automatically, give the folders with `--data-root` and `--long-root`.
 
 ## Run
 
@@ -38,9 +27,9 @@ python run_all.py --check-only     # checks packages and folders
 python run_all.py                  # runs every analysis step and checks the results
 ```
 
-`run_all.py` runs step0 to step6 and `check_walkway_pairing.py` in order. It needs both the
-version 1 data and the Longitudinal folder. Results of an earlier run are renamed to `shank_outputs_v2_previous_<time>`
-and the new summary tables can be compared with the tables reported in the manuscript.
+`run_all.py` runs step0 to step8 and `check_walkway_pairing.py` in order (step7 and step8 are exploratory extra checks added after the main results were seen). It needs both the
+version 1 data and the Longitudinal folder. Results of an earlier run are renamed to `shank_outputs_v2_previous_<time>`.
+If a `baseline_v2/` folder is present, or one is given with `--old-tables`, the new summary tables are compared with it (`comparison_report.txt`).
 
 See `REPRODUCIBILITY.md` for what each script reads and writes, the fixed random seeds, and known limits.
 
@@ -51,7 +40,7 @@ Please cite the dataset (Synapse DOI above) and the manuscript.
 ## Licence
 
 Code: MIT (see `LICENSE`).
-The reference run used Python 3.15.0 (package versions are written to `environment.txt` by each run). Data are governed by the WearGait-PD terms of use.
+`requirements.txt` lists the packages; the reference run used Python 3.15.0 and each run writes its package versions to `environment.txt`. Data are governed by the WearGait-PD terms of use.
 
 ## Results
-All numbers, tables and figures of the manuscript are written to `shank_outputs_v2/outputs/tables` and `.../figures` (T1-T29, F1-F9). The manuscript text itself is not part of this repository.
+All numbers, tables and figures of the manuscript are written to `shank_outputs_v2/outputs/tables` and `.../figures` (T1-T34, F1-F9). The manuscript text itself is not part of this repository.
