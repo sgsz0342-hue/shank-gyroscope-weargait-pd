@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+# raw data and anything with participant-level rows stays out of the repository
+WearGait-PD/
+WearGait*Longitudinal*/
+shank_outputs_v2*/
+analysis_dataset_participant_level.csv
+audit_file_inventory.csv
+pairing_check.csv
+splithalf_features_cache.csv
+T14_shank_speed_features.csv
+T17_between_session_features.csv
+# manuscript files are submitted to the journal, not versioned here
+*.docx
+build_manuscript.py
+references.json
+*.pdf
+.env
+*token*
